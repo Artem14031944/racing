@@ -32,4 +32,12 @@ export default class Map {
       sprite.setStatic(true);
     });
   }
+
+  getPlayerPosition() {
+    const name = 'player';
+
+    return this.tilemap.findObject(name, position => {
+      return position.name === name;
+    });
+  }
 } 

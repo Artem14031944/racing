@@ -1,5 +1,6 @@
 import { Scene } from 'phaser';
 import Map from '../classes/Map';
+import Player from '../classes/Player';
 
 export class Game extends Scene {
   constructor () {
@@ -11,6 +12,22 @@ export class Game extends Scene {
   }
 
   create () {
+    this.createMap();
+    this.createPlayer();
+
+    this.settingsCameras();
+  }
+
+  createMap() {
     this.map = new Map(this);
+  }
+
+  createPlayer() {
+   this.player = new Player(this, this.map);
+  }
+
+  settingsCameras() {
+    this.cameras.main.setBounds(0, 0, this.map.tilemap.widthInPixels, this.map.tilemap.heightInPixels);
+    this.cameras.main.startFollow(this.player.car);
   }
 }
