@@ -6,6 +6,12 @@ const DIRECTIONS = Object.freeze({
   FORWARD: 1,
 });
 
+const TURNS = Object.freeze({
+  LEFT: -1,
+  NONE: 0,
+  RIGHT: 1,
+});
+
 const SPEED = 10;
 
 export default class Player {
@@ -29,6 +35,7 @@ export default class Player {
     const { x, y } = this.map.getPlayerPosition();
 
     this.car = this.scene.matter.add.sprite(x, y, 'objects', 'car_blue_1');
+    this.car.setFixedRotation(true);
   }
 
   get direction() {
@@ -47,6 +54,22 @@ export default class Player {
     return this.direction * SPEED;
   }
 
+  get turn() {
+    let turn = TURNS.NONE;
+
+    if (this.cursors.left.isDown) { 
+      turn = TURNS.LEFT;
+    } else if (this.cursors.right.isDown) { 
+      turn = TURNS.RIGHT;
+    } 
+
+    return turn;
+  }
+
+  get angle() {
+    return this.car.angle + this.turn * SPEED / 2;
+  }
+
   getVelocityFromAngle() {
     const vec2 = new Phaser.Math.Vector2();
     
@@ -54,6 +77,7 @@ export default class Player {
   }
 
   move() {
+    this.car.setAngle(this.angle);
     const { x, y } = this.getVelocityFromAngle();
 
     this.car.setVelocity(x, y);
