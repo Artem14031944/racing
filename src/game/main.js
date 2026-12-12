@@ -8,8 +8,8 @@ import Phaser from 'phaser';
 
 const config = {
   type: AUTO,
-  width: 1024,
-  height: 768,
+  width: 1280,
+  height: 720,
   parent: 'game-container',
   scale: {
     mode: Phaser.Scale.FIT,

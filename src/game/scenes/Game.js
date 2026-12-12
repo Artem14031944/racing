@@ -1,4 +1,5 @@
 import { Scene } from 'phaser';
+import Map from '../classes/Map';
 
 export class Game extends Scene {
   constructor () {
@@ -10,6 +11,6 @@ export class Game extends Scene {
   }
 
   create () {
-    
+    this.map = new Map(this);
   }
 }
