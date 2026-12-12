@@ -1,3 +1,10 @@
+const GRASS_FRICTION = 0.3;
+const ROAD_FRICTION = {
+  road: 1,
+  sand: 0.5,
+  ground: 0.4,
+};
+
 export default class Map {
   LAYER_LIST = ['grass', 'road', 'sand', 'ground'];
 
@@ -38,5 +45,19 @@ export default class Map {
     return this.tilemap.findObject(name, position => {
       return position.name === name;
     });
+  }
+
+  getTileFriction(car) {
+    for (let road in ROAD_FRICTION) {
+      const { x, y } = car;
+
+      let tile = this.tilemap.getTileAtWorldXY(x, y, false, this.scene.cameras.main, road);
+
+      if (tile) {
+        return ROAD_FRICTION[road];
+      }
+    }
+
+    return GRASS_FRICTION;
   }
 } 
