@@ -13,19 +13,23 @@ export default class Map {
   }
 
   create() {
-    this.createCollision();
     this.createLayers();
+    this.createCollision();
   }
 
   createLayers() {
-    this.LAYER_LIST.map((item) => (
+    this.LAYER_LIST.forEach((item) => (
       this.tilemap.createLayer(item, this.tileset)
     ));
   }
 
   createCollision() {
-    this.tilemap.findOject('collisions', collision => {
-      const sprite = this.scene.matter.add.sprite();
+    this.tilemap.findObject('collisions', collision => {
+      const { x, y, name } = collision;
+
+      const sprite = this.scene.matter.add.sprite(x, y, 'objects', name);
+      sprite.setOrigin(0, 1);
+      sprite.setStatic(true);
     });
   }
 } 
