@@ -13,6 +13,7 @@ const TURNS = Object.freeze({
 });
 
 const SPEED = 10;
+const ACCELERATION = 0.5;
 
 export default class Player {
   constructor(scene, map) {
@@ -21,6 +22,8 @@ export default class Player {
 
     this.init();
     this.create();
+
+    this._velocity = 0;
   }
 
   init() {
@@ -51,7 +54,15 @@ export default class Player {
   }
 
   get velocity() {
-    return this.direction * SPEED;
+    const speed = Math.abs(this._velocity);
+
+    if (this.direction && speed < SPEED) {
+      this._velocity += ACCELERATION * Math.sign(this.direction); 
+    } else if(!this.direction && speed > 0) {
+      this._velocity -= ACCELERATION * Math.sign(this._velocity);
+    }
+
+    return this._velocity;
   }
 
   get turn() {
