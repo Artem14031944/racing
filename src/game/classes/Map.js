@@ -25,10 +25,9 @@ export default class Map {
 
   createCollision() {
     this.tilemap.findObject('collisions', collision => {
-      const { x, y, name } = collision;
+      const { width, height, x, y, name } = collision;
+      const sprite = this.scene.matter.add.sprite(x + width /2, y - height / 2, 'objects', name);
 
-      const sprite = this.scene.matter.add.sprite(x, y, 'objects', name);
-      sprite.setOrigin(0, 1);
       sprite.setStatic(true);
     });
   }
