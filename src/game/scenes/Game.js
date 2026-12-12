@@ -14,8 +14,11 @@ export class Game extends Scene {
   create () {
     this.createMap();
     this.createPlayer();
-
     this.settingsCameras();
+  }
+
+  update() {
+    this.player.move();
   }
 
   createMap() {
