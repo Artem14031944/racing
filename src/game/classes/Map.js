@@ -13,8 +13,19 @@ export default class Map {
   }
 
   create() {
+    this.createCollision();
+    this.createLayers();
+  }
+
+  createLayers() {
     this.LAYER_LIST.map((item) => (
       this.tilemap.createLayer(item, this.tileset)
     ));
+  }
+
+  createCollision() {
+    this.tilemap.findOject('collisions', collision => {
+      const sprite = this.scene.matter.add.sprite();
+    });
   }
 } 

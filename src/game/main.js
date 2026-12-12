@@ -21,7 +21,14 @@ const config = {
     MainMenu,
     MainGame,
     GameOver
-  ]
+  ],
+  physics: {
+    default: 'matter',
+    matter: {
+      debug: false,
+      gravity: { x: 0, y: 0 },
+    },
+  }
 };
 
 const StartGame = (parent) => {
