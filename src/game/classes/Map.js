@@ -1,3 +1,7 @@
+import Phaser from 'phaser';
+
+const LAYER_LIST = ['grass', 'road', 'sand', 'ground'];
+
 const GRASS_FRICTION = 0.3;
 const ROAD_FRICTION = {
   road: 1,
@@ -6,8 +10,7 @@ const ROAD_FRICTION = {
 };
 
 export default class Map {
-  LAYER_LIST = ['grass', 'road', 'sand', 'ground'];
-
+  
   constructor(scene) {
     this.scene = scene;
     this.init();
@@ -22,19 +25,19 @@ export default class Map {
   create() {
     this.createLayers();
     this.createCollision();
+    this.createCheckpoints();
   }
 
   createLayers() {
-    this.LAYER_LIST.forEach((item) => (
+    LAYER_LIST.forEach((item) => (
       this.tilemap.createLayer(item, this.tileset)
     ));
   }
 
   createCollision() {
     this.tilemap.findObject('collisions', collision => {
-      const { width, height, x, y, name } = collision;
+      const { x, y, width, height, name } = collision;
       const sprite = this.scene.matter.add.sprite(x + width /2, y - height / 2, 'objects', name);
-
       sprite.setStatic(true);
     });
   }
@@ -59,5 +62,24 @@ export default class Map {
     }
 
     return GRASS_FRICTION;
+  }
+
+  createCheckpoints() {
+    this.checkpoints = [];
+
+    this.tilemap.findObject('checkpoints', checkpoint => {
+      const { x, y, width, height, properties } = checkpoint;
+
+      let rectangle = new Phaser.Geom.Rectangle(x, y, width, height);
+      rectangle.index = properties?.find(property => property.name === 'value').value;
+
+      this.checkpoints.push(rectangle);
+    });
+  }
+
+  getCheckpoint(car) {
+    const checkpoint = this.checkpoints.find(checkP => checkP.contains(car.x, car.y));
+
+    return checkpoint ? parseInt(checkpoint.index) : false;
   }
 } 
