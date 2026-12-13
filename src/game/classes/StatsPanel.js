@@ -10,7 +10,7 @@ export default class StatsPanel {
     const style = {
       font: '24px Arial',
       fill: '#ffffffff',
-    }
+    };
 
     this.laps = this.scene.add.text(10, 10, 'Laps: 0/0', style).setScrollFactor(0);
     this.time = this.scene.add.text(10, 50, 'Time: 0', style).setScrollFactor(0);

@@ -3,6 +3,7 @@ import Map from '../classes/Map';
 import Player from '../classes/Player';
 import Stats from '../classes/Stats';
 import StatsPanel from '../classes/StatsPanel';
+import StatsPopup from '../classes/StatsPopup';
 
 const LAPS = 3;
 
@@ -20,6 +21,7 @@ export class Game extends Phaser.Scene {
     this.createPlayer();
     this.createStats();
     this.createStatsPanel();
+    
     this.settingsCameras();
     this.addEvents();
   }
@@ -47,6 +49,10 @@ export class Game extends Phaser.Scene {
     this.statsPanel = new StatsPanel(this, this.stats);
   }
 
+  createStatsPopup() {
+    this.statsPopup = new StatsPopup(this, this.stats);
+  }
+
   settingsCameras() {
     this.cameras.main.setBounds(0, 0, this.map.tilemap.widthInPixels, this.map.tilemap.heightInPixels);
     this.cameras.main.startFollow(this.player.car);
@@ -66,7 +72,7 @@ export class Game extends Phaser.Scene {
     this.stats.onLapComplete();
 
     if (this.stats.complete) {
-      this.scene.restart();
+      this.createStatsPopup();
     }
   }
 }
