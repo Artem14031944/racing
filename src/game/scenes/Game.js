@@ -2,7 +2,7 @@ import { Scene } from 'phaser';
 import Map from '../classes/Map';
 import Player from '../classes/Player';
 
-const LAPS = 1;
+const LAPS = 3;
 
 export class Game extends Scene {
   constructor () {
@@ -39,7 +39,6 @@ export class Game extends Scene {
   }
 
   onLapComplete(lap) {
-     console.log('restart game', lap)
     if (lap > LAPS) {
       this.scene.restart();
     }
