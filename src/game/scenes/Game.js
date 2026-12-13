@@ -1,6 +1,7 @@
 import { Scene } from 'phaser';
 import Map from '../classes/Map';
 import Player from '../classes/Player';
+import Stats from '../classes/Stats';
 
 const LAPS = 3;
 
@@ -16,11 +17,13 @@ export class Game extends Scene {
   create () {
     this.createMap();
     this.createPlayer();
+    this.createStats();
     this.settingsCameras();
     this.addEvents();
   }
 
-  update() {
+  update(time, dt) {
+    this.stats.update(dt);
     this.player.move();
   }
 
@@ -32,13 +35,19 @@ export class Game extends Scene {
    this.player = new Player(this, this.map);
   }
 
+  createStats() {
+    this.stats = new Stats(this, LAPS)
+  }
+
   settingsCameras() {
     this.cameras.main.setBounds(0, 0, this.map.tilemap.widthInPixels, this.map.tilemap.heightInPixels);
     this.cameras.main.startFollow(this.player.car);
   }
 
   onLapComplete(lap) {
-    if (lap > LAPS) {
+    this.stats.onLapComplete();
+
+    if (this.stats.complete) {
       this.scene.restart();
     }
   }

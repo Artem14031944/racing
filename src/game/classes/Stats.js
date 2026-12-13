@@ -3,13 +3,34 @@ export default class Stats {
     this.scene = scene;
     this.laps = laps;
 
+    this.lap = 1;
+    this.time = 0;
+    this.timeCurrentLap = 0;
+    this.timeBestLap = 0;
+    this.timeLastLap = 0;
   }
 
   get complete() {
-    return false;
+    return this.lap > this.laps;
   }
 
-  onLapComplete() {}
+  onLapComplete() {
+    ++this.lap;
 
-  update(dt) {}
+    if (this.timeLastLap === 0 || this.timeCurrentLap < this.timeBestLap) {
+      this.timeBestLap = this.timeCurrentLap;
+    }
+
+    this.timeLastLap = this.timeCurrentLap;
+    this.timeCurrentLap = 0;
+  }
+
+  update(dt) {
+    if (!this.complete) {
+      const time = dt / 1000;
+
+      this.time += time;
+      this.timeCurrentLap += time;
+    }
+  }
 }
