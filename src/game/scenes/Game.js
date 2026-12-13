@@ -1,11 +1,12 @@
-import { Scene } from 'phaser';
+import Phaser from 'phaser';
 import Map from '../classes/Map';
 import Player from '../classes/Player';
 import Stats from '../classes/Stats';
+import StatsPanel from '../classes/StatsPanel';
 
 const LAPS = 3;
 
-export class Game extends Scene {
+export class Game extends Phaser.Scene {
   constructor () {
     super('Game');
   }
@@ -18,13 +19,16 @@ export class Game extends Scene {
     this.createMap();
     this.createPlayer();
     this.createStats();
+    this.createStatsPanel();
     this.settingsCameras();
     this.addEvents();
   }
 
   update(time, dt) {
     this.stats.update(dt);
+    this.statsPanel.render();
     this.player.move();
+    
   }
 
   createMap() {
@@ -36,20 +40,16 @@ export class Game extends Scene {
   }
 
   createStats() {
-    this.stats = new Stats(this, LAPS)
+    this.stats = new Stats(this, LAPS);
+  }
+
+  createStatsPanel() {
+    this.statsPanel = new StatsPanel(this, this.stats);
   }
 
   settingsCameras() {
     this.cameras.main.setBounds(0, 0, this.map.tilemap.widthInPixels, this.map.tilemap.heightInPixels);
     this.cameras.main.startFollow(this.player.car);
-  }
-
-  onLapComplete(lap) {
-    this.stats.onLapComplete();
-
-    if (this.stats.complete) {
-      this.scene.restart();
-    }
   }
 
   addEvents() {
@@ -60,5 +60,13 @@ export class Game extends Scene {
         this.player.slide();
       }
     });
+  }
+
+  onLapComplete(lap) {
+    this.stats.onLapComplete();
+
+    if (this.stats.complete) {
+      this.scene.restart();
+    }
   }
 }
