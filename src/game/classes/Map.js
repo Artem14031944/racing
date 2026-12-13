@@ -26,6 +26,7 @@ export default class Map {
     this.createLayers();
     this.createCollision();
     this.createCheckpoints();
+    this.crateOils();
   }
 
   createLayers() {
@@ -39,6 +40,15 @@ export default class Map {
       const { x, y, width, height, name } = collision;
       const sprite = this.scene.matter.add.sprite(x + width /2, y - height / 2, 'objects', name);
       sprite.setStatic(true);
+    });
+  }
+
+  crateOils() {
+    this.tilemap.findObject('oils', oil => {
+      const { x, y, width, height, name } = oil;
+      const sprite = this.scene.matter.add.sprite(x + width /2, y - height / 2, 'objects', name);
+      sprite.setStatic(true);
+      sprite.setSensor(true);
     });
   }
 

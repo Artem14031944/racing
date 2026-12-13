@@ -14,6 +14,7 @@ const TURNS = Object.freeze({
 
 const SPEED = 10;
 const ACCELERATION = 0.5;
+const SLIDE_ANGLE = 5;
 
 export default class Player {
   constructor(scene, map) {
@@ -97,6 +98,10 @@ export default class Player {
 
   getMaxSpeed() {
     return SPEED * this.map.getTileFriction(this.car);
+  }
+
+  slide() {
+    this.car.angle += SLIDE_ANGLE;
   }
 
   move() {

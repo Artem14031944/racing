@@ -17,8 +17,7 @@ export class Game extends Scene {
     this.createMap();
     this.createPlayer();
     this.settingsCameras();
-
-    this.player.car.on('lap', this.onLapComplete, this);
+    this.addEvents();
   }
 
   update() {
@@ -42,5 +41,15 @@ export class Game extends Scene {
     if (lap > LAPS) {
       this.scene.restart();
     }
+  }
+
+  addEvents() {
+    this.player.car.on('lap', this.onLapComplete, this);
+
+    this.matter.world.on('collisionactive', (event, a, b) => {
+      if (b.gameObject === this.player.car && a.gameObject.frame.name === 'oil') {
+        this.player.slide();
+      }
+    });
   }
 }
