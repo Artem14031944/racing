@@ -1,8 +1,8 @@
-import { Boot } from './scenes/Boot';
-import GameScene from './scenes/GameScene';
-import { GameOver } from './scenes/GameOver';
-import PreloaderScene from './scenes/Preloader';
+import BootScene from './scenes/BootScene';
+import PreloaderScene from './scenes/PreloaderScene';
 import StartScene from './scenes/StartScene';
+import GameScene from './scenes/GameScene';
+import GameOverScene from './scenes/GameOverScene';
 import { AUTO, Game } from 'phaser';
 import Phaser from 'phaser';
 
@@ -16,11 +16,11 @@ const config = {
     autoCenter: Phaser.Scale.CENTER_BOTH
   },
   scene: [
-    Boot,
+    BootScene,
     PreloaderScene,
     StartScene,
     GameScene,
-    GameOver
+    GameOverScene
   ],
   physics: {
     default: 'matter',
