@@ -1,4 +1,5 @@
-export default class StartScene {
+import Phaser from 'phaser';
+export default class StartScene extends Phaser.Scene {
   constructor(scene) {
     this.scene = scene;
 

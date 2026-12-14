@@ -1,8 +1,8 @@
 import { Boot } from './scenes/Boot';
-import { Game as MainGame } from './scenes/Game';
+import GameScene from './scenes/Game';
 import { GameOver } from './scenes/GameOver';
-import { MainMenu } from './scenes/MainMenu';
 import { Preloader } from './scenes/Preloader';
+import StartScene from './scenes/StartScene';
 import { AUTO, Game } from 'phaser';
 import Phaser from 'phaser';
 
@@ -18,8 +18,8 @@ const config = {
   scene: [
     Boot,
     Preloader,
-    MainMenu,
-    MainGame,
+    StartScene,
+    GameScene,
     GameOver
   ],
   physics: {

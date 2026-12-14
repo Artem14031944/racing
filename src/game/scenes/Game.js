@@ -7,7 +7,7 @@ import StatsPopup from '../classes/StatsPopup';
 
 const LAPS = 3;
 
-export class Game extends Phaser.Scene {
+export default class GameScene extends Phaser.Scene {
   constructor () {
     super('Game');
   }
