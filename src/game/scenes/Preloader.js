@@ -1,7 +1,7 @@
 import { Scene } from 'phaser';
 import LoadingBar from '../classes/LoadingBar';
 
-export class Preloader extends Scene {
+export default class PreloaderScene extends Scene {
   constructor () {
     super('Preloader');
   }
@@ -29,6 +29,6 @@ export class Preloader extends Scene {
   }
 
   create () {
-    this.scene.start('Game');
+    this.scene.start('Start');
   }
 }

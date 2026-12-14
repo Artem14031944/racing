@@ -1,20 +1,54 @@
 import Phaser from 'phaser';
 export default class StartScene extends Phaser.Scene {
-  constructor(scene) {
-    this.scene = scene;
-
-    this.create();
+  constructor() {
+    super('Start')
   }
 
   create() {
-    this.createBackground();
+    this.createBack();
     this.createButtons();
     this.setEvents();
   }
 
-  createBackground() {}
+  createBack() {
+    this.add.sprite(0, 0, 'bg').setOrigin(0);
+  }
 
-  createButtons() {}
+  createButtons() {
+    const style = { 
+      font: 'bold 46px Arial', 
+      fill: '#FAFAD2'
+    };
 
-  setEvents() {}
+    this.button1 = this.add.text(
+      this.cameras.main.centerX,
+      this.cameras.main.centerY - 50,
+      'ONE PLAYER',
+      style
+    )
+    .setOrigin(0.5)
+    .setInteractive();
+
+    this.button2 = this.add.text(
+      this.cameras.main.centerX,
+      this.cameras.main.centerY + 50,
+      'TWO PLAYER',
+      style
+    )
+    .setOrigin(0.5)
+    .setInteractive();
+  }
+
+  setEvents() {
+    this.button1.on('pointerdown', this.startGame, this);
+    this.button2.on('pointerdown', this.requestGame, this);
+  }
+
+  startGame() {
+    this.scene.start('Game');
+  }
+
+  requestGame() {
+    this.startGame();
+  }
 }
