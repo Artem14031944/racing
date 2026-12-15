@@ -1,6 +1,7 @@
 const http = require('http');
 const path = require('path');
 const express = require('express');
+const socketIO = require('socket.io'); 
 
 const PORT = 3000;
 const DOC_ROOT = './../dist/';
@@ -16,3 +17,5 @@ app.use(staticContent);
 server.listen(PORT, () => {
   console.log('Start server' + PORT);
 });
+
+const io = socketIO(server);
