@@ -15,7 +15,10 @@ const staticContent = express.static(docRoot);
 app.use(staticContent);
 
 server.listen(PORT, () => {
-  console.log('Start server' + PORT);
+  console.log(`Started server ${PORT}`);
 });
 
 const io = socketIO(server);
+io.on('connection', (socket) => {
+  console.log(`new user => ${socket.id}`);
+});
