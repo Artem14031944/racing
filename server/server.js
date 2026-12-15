@@ -20,5 +20,7 @@ server.listen(PORT, () => {
 
 const io = socketIO(server);
 io.on('connection', (socket) => {
+  socket.emit('gameStart');
+
   console.log(`new user => ${socket.id}`);
 });
