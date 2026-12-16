@@ -6,12 +6,28 @@ import StatsPanel from '../classes/StatsPanel';
 import StatsPopup from '../classes/StatsPopup';
 
 const LAPS = 3;
+const CARS = {
+  BLUE: {
+    sprite: 'car_blue_1',
+    position: 'player',
+  },
+  RED: {
+    sprite: 'car_red_1',
+    position: 'enemy',
+  },
+}
 
 export default class GameScene extends Phaser.Scene {
   constructor () {
     super('Game');
   }
 
+  init(data) {
+    if (data.client) {
+      this.client = data.client;
+    }
+  }
+ 
   preload() {
     this.add.sprite(0, 0, 'bg').setOrigin(0);
   }
@@ -37,8 +53,24 @@ export default class GameScene extends Phaser.Scene {
     this.map = new Map(this);
   }
 
+  getCarsConfig() {
+    let config = { player: CARS.BLUE, enemy: CARS.RED };
+
+    if (this.client && !this.client.master) {
+      config = { player: CARS.RED, enemy: CARS.BLUE };
+    } 
+
+    return config;
+  }
+
   createPlayer() {
-   this.player = new Player(this, this.map);
+    const car = this.getCarsConfig();
+
+    this.player = new Player(this, this.map, car.player);
+
+    if (this.client) {
+      this.enemy = new Player(this, this.map, car.enemy);
+    }
   }
 
   createStats() {

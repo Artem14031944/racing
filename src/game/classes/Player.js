@@ -17,12 +17,13 @@ const ACCELERATION = 0.5;
 const SLIDE_ANGLE = 5;
 
 export default class Player {
-  constructor(scene, map) {
+  constructor(scene, map, config) {
     this.scene = scene;
     this.map = map;
+    this.config = config;
 
     this.init();
-    this.create();
+    this.create(config);
 
     this._velocity = 0;
     this.checkpoint = 0;
@@ -32,14 +33,14 @@ export default class Player {
     this.cursors = this.scene.input.keyboard.createCursorKeys();
   }
 
-  create() {
-    this.createCar();
+  create(config) {
+    this.createCar(config);
   }
 
-  createCar() {
-    const { x, y } = this.map.getPlayerPosition();
+  createCar(config) {
+    const { x, y } = this.map.getPlayerPosition(config.position);
 
-    this.car = this.scene.matter.add.sprite(x, y, 'objects', 'car_blue_1');
+    this.car = this.scene.matter.add.sprite(x, y, 'objects', config.sprite);
     this.car.setFixedRotation(true);
   }
 

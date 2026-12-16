@@ -52,11 +52,9 @@ export default class Map {
     });
   }
 
-  getPlayerPosition() {
-    const name = 'player';
-
-    return this.tilemap.findObject(name, position => {
-      return position.name === name;
+  getPlayerPosition(positionName) {
+    return this.tilemap.findObject(positionName, position => {
+      return position.name === positionName;
     });
   }
 
