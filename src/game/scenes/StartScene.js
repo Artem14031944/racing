@@ -51,7 +51,7 @@ export default class StartScene extends Phaser.Scene {
 
   requestGame() {
     this.client = new Client();
-    
     this.client.init();
+    this.client.on('game', this.startGame, this);
   }
 }

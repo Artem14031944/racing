@@ -20,9 +20,7 @@ export default class Client extends Phaser.Events.EventEmitter {
     });
 
     socket.on('gameStart', () => {
-      this.emit('game', this.startGame, this);
+      this.emit('game');
     });
   }
-
-  startGame() {}
 }
