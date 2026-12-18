@@ -27,6 +27,10 @@ export default class Client extends Phaser.Events.EventEmitter {
       } 
       this.emit('game');
     });
+
+    this.socket.on('enemyMove', data => {
+      this.emit('data', data);
+    });
   }
 
   send(data) {
