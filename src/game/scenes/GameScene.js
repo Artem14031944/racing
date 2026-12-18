@@ -20,6 +20,7 @@ const CARS = {
 export default class GameScene extends Phaser.Scene {
   constructor () {
     super('Game');
+    this.isCountingDown = false;
   }
 
   init(data) {
@@ -40,9 +41,12 @@ export default class GameScene extends Phaser.Scene {
     
     this.settingsCameras();
     this.addEvents();
+    this.createCountdown();
   }
 
   update(time, dt) {
+    if (this.isCountingDown) return;
+
     this.stats.update(dt);
     this.statsPanel.render();
     this.player.move();
@@ -121,5 +125,63 @@ export default class GameScene extends Phaser.Scene {
     if (this.stats.complete) {
       this.createStatsPopup();
     }
+  }
+
+  createCountdown() {
+    this.isCountingDown = true;
+    this.countdownValue = 3;
+
+    this.countdownText = this.add.text(
+      this.cameras.main.centerX,
+      this.cameras.main.centerY,
+      this.countdownValue.toString(),
+      {
+        font: 'bold 120px Arial',
+        fill: '#ffffff',
+        stroke: '#000000',
+        strokeThickness: 8,
+      }
+    )
+    .setOrigin(0.5)
+    .setScrollFactor(0)
+    .setDepth(1000);
+
+    this.animateCountdown();
+  }
+
+  animateCountdown() {
+    this.tweens.add({
+      targets: this.countdownText,
+      scale: { from: 0.5, to: 1.5 },
+      alpha: { from: 1, to: 0 },
+      duration: 900,
+      ease: 'Power2',
+      onComplete: () => {
+        if (this.countdownValue > 1) {
+          this.countdownValue--;
+          this.countdownText.setText(this.countdownValue.toString());
+          this.countdownText.setScale(0.5);
+          this.countdownText.setAlpha(1);
+          this.animateCountdown();
+        } else {
+          this.countdownText.setText('GO!');
+          this.countdownText.setColor('#00ff00');
+          this.countdownText.setScale(1);
+          this.countdownText.setAlpha(1);
+
+          this.tweens.add({
+            targets: this.countdownText,
+            scale: { from: 1, to: 2 },
+            alpha: { from: 1, to: 0 },
+            duration: 500,
+            ease: 'Power2',
+            onComplete: () => {
+              this.countdownText.destroy();
+              this.isCountingDown = false;
+            }
+          });
+        }
+      }
+    });
   }
 }
