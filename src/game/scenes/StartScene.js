@@ -45,7 +45,7 @@ export default class StartScene extends Phaser.Scene {
     this.button1.on('pointerover', () => {
       this.button1.setStyle({ fill: '#ffffff' });
     });
-
+    
     this.button1.on('pointerout', () => {
       this.button1.setStyle({ fill: '#FAFAD2' });
     });
