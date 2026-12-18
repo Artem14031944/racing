@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import Client from '../classes/Client';
+
 export default class StartScene extends Phaser.Scene {
   constructor() {
     super('Start')
@@ -28,7 +29,7 @@ export default class StartScene extends Phaser.Scene {
       style
     )
     .setOrigin(0.5)
-    .setInteractive();
+    .setInteractive({ useHandCursor: true });
 
     this.button2 = this.add.text(
       this.cameras.main.centerX,
@@ -37,10 +38,26 @@ export default class StartScene extends Phaser.Scene {
       style
     )
     .setOrigin(0.5)
-    .setInteractive();
+    .setInteractive({ useHandCursor: true });
   }
 
   setEvents() {
+    this.button1.on('pointerover', () => {
+      this.button1.setStyle({ fill: '#ffffff' });
+    });
+
+    this.button1.on('pointerout', () => {
+      this.button1.setStyle({ fill: '#FAFAD2' });
+    });
+
+    this.button2.on('pointerover', () => {
+      this.button2.setStyle({ fill: '#ffffff' });
+    });
+    
+    this.button2.on('pointerout', () => {
+      this.button2.setStyle({ fill: '#FAFAD2' });
+    });
+
     this.button1.on('pointerdown', this.startGame, this);
     this.button2.on('pointerdown', this.requestGame, this);
   }
