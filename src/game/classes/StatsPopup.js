@@ -35,7 +35,7 @@ export default class StatsPopup {
     this.title = this.scene.add.text(
       this.scene.cameras.main.centerX, 
       this.scene.cameras.main.centerY - 200, 
-      'Level complete!', 
+      'Finish!', 
       style
     )
     .setOrigin(0.5)
