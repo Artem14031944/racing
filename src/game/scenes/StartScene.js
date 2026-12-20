@@ -128,11 +128,18 @@ export default class StartScene extends Phaser.Scene {
     this.button2.on('pointerover', () => this.button2.setStyle({ fill: '#FAFAD2' }));
     this.button2.on('pointerout', () => this.button2.setStyle({ fill: '#ffffff' }));
 
-    this.button1.on('pointerdown', this.startGame, this);
+    this.button1.on('pointerdown', this.startGameOnePlayer, this);
     this.button2.on('pointerdown', this.requestGame, this);
   }
 
+  startGameOnePlayer() {
+    if (this.client) this.client = null;
+
+    this.startGame();
+  }
+
   startGame() {
+  
     this.scene.start('Game', { client: this.client });
   }
 
