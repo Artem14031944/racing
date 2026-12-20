@@ -7,13 +7,13 @@ export default class StartScene extends Phaser.Scene {
     super('Start');
     this.isSearching = false;
     this.client = null;
-    this.selectedDifficulty = DIFFICULTY.MEDIUM; // По умолчанию средняя
+    this.selectedDifficulty = DIFFICULTY.MEDIUM;
   }
 
   create() {
     this.createBack();
     this.createButtons();
-    this.createDifficultySelector(); // НОВОЕ
+    this.createDifficultySelector();
     this.setEvents();
     this.createSearchPopup();
   }
@@ -44,7 +44,6 @@ export default class StartScene extends Phaser.Scene {
     ).setOrigin(0.5).setInteractive({ useHandCursor: true });
   }
 
-  // НОВОЕ: Селектор сложности
   createDifficultySelector() {
     const difficulties = [DIFFICULTY.EASY, DIFFICULTY.MEDIUM, DIFFICULTY.HARD];
     const startX = this.cameras.main.centerX - 200;
@@ -192,7 +191,7 @@ export default class StartScene extends Phaser.Scene {
 
   startGameOnePlayer() {
     if (this.client) this.client = null;
-    // Передаем выбранную сложность в GameScene
+
     this.scene.start('Game', { 
       client: null,
       difficulty: this.selectedDifficulty,
@@ -214,7 +213,6 @@ export default class StartScene extends Phaser.Scene {
     this.client.on('game', () => {
       this.isSearching = false;
       this.hideSearchPopup();
-      // Для мультиплеера сложность не нужна
       this.scene.start('Game', { client: this.client });
     });
   }
