@@ -1,32 +1,32 @@
 import Phaser from 'phaser';
 import Map from '../classes/Map';
 import Player from '../classes/Player';
+import Bot from '../classes/Bot';
 import Stats from '../classes/Stats';
 import StatsPanel from '../classes/StatsPanel';
 import StatsPopup from '../classes/StatsPopup';
+import { DIFFICULTY } from '../configs/bots';
 
-const LAPS = 3;
+const LAPS = 5;
 const CARS = {
-  BLUE: {
-    sprite: 'car_blue_1',
-    position: 'player',
-  },
-  RED: {
-    sprite: 'car_red_1',
-    position: 'enemy',
-  },
+  BLUE: { sprite: 'car_blue_1', position: 'player' },
+  RED: { sprite: 'car_red_1', position: 'enemy' },
 }
 
 export default class GameScene extends Phaser.Scene {
   constructor () {
     super('Game');
     this.isCountingDown = false;
+    
+    this.pathRecorder = [];
+    this.recordTimer = 0;
+    this.keyP = null;
   }
 
   init(data) {
-    if (data.client) {
-      this.client = data.client;
-    }
+    this.client = data.client || null;
+    this.difficulty = data.difficulty || DIFFICULTY.MEDIUM;
+    this.isSinglePlayer = !this.client;
   }
  
   preload() {
@@ -36,9 +36,13 @@ export default class GameScene extends Phaser.Scene {
   create () {
     this.createMap();
     this.createPlayer();
+    
+    if (this.isSinglePlayer) {
+      this.createBot();
+    }
+    
     this.createStats();
     this.createStatsPanel();
-    
     this.settingsCameras();
     this.addEvents();
     this.createCountdown();
@@ -50,7 +54,12 @@ export default class GameScene extends Phaser.Scene {
     this.stats.update(dt);
     this.statsPanel.render();
     this.player.move();
-    this.sync();
+
+    if (this.isSinglePlayer && this.bot) {
+      this.bot.update();
+    } else {
+      this.sync();
+    }
   }
 
   sync() {
@@ -69,17 +78,14 @@ export default class GameScene extends Phaser.Scene {
 
   getCarsConfig() {
     let config = { player: CARS.BLUE, enemy: CARS.RED };
-
     if (this.client && !this.client.master) {
       config = { player: CARS.RED, enemy: CARS.BLUE };
-    } 
-
+    }
     return config;
   }
 
   createPlayer() {
     const car = this.getCarsConfig();
-
     this.player = new Player(this, this.map, car.player);
 
     if (this.client) {
@@ -90,6 +96,10 @@ export default class GameScene extends Phaser.Scene {
         this.enemy.car.setAngle(data.angle);
       });
     }
+  }
+
+  createBot() {
+    this.bot = new Bot(this, this.map, CARS.RED, this.difficulty);
   }
 
   createStats() {

@@ -1,16 +1,19 @@
 import Phaser from 'phaser';
 import Client from '../classes/Client';
+import { DIFFICULTY } from '../configs/bots';
 
 export default class StartScene extends Phaser.Scene {
   constructor() {
     super('Start');
     this.isSearching = false;
     this.client = null;
+    this.selectedDifficulty = DIFFICULTY.MEDIUM; // По умолчанию средняя
   }
 
   create() {
     this.createBack();
     this.createButtons();
+    this.createDifficultySelector(); // НОВОЕ
     this.setEvents();
     this.createSearchPopup();
   }
@@ -28,17 +31,72 @@ export default class StartScene extends Phaser.Scene {
 
     this.button1 = this.add.text(
       this.cameras.main.centerX,
-      this.cameras.main.centerY - 50,
+      this.cameras.main.centerY - 100,
       'ONE PLAYER',
       buttonStyle
     ).setOrigin(0.5).setInteractive({ useHandCursor: true });
 
     this.button2 = this.add.text(
       this.cameras.main.centerX,
-      this.cameras.main.centerY + 50,
+      this.cameras.main.centerY + 100,
       'TWO PLAYER',
       buttonStyle
     ).setOrigin(0.5).setInteractive({ useHandCursor: true });
+  }
+
+  // НОВОЕ: Селектор сложности
+  createDifficultySelector() {
+    const difficulties = [DIFFICULTY.EASY, DIFFICULTY.MEDIUM, DIFFICULTY.HARD];
+    const startX = this.cameras.main.centerX - 200;
+    const y = this.cameras.main.centerY;
+
+    this.difficultyButtons = [];
+
+    difficulties.forEach((diff, index) => {
+      const button = this.add.text(
+        startX + index * 200,
+        y,
+        diff.name,
+        {
+          font: 'bold 32px Arial',
+          fill: '#888888',
+          padding: { x: 20, y: 10 },
+        }
+      )
+      .setOrigin(0.5)
+      .setInteractive({ useHandCursor: true });
+
+      button.difficulty = diff;
+
+      button.on('pointerdown', () => {
+        this.selectedDifficulty = diff;
+        this.updateDifficultyHighlight();
+      });
+
+      button.on('pointerover', () => {
+        if (this.selectedDifficulty !== diff) {
+          button.setStyle({ fill: '#aaaaaa' });
+        }
+      });
+
+      button.on('pointerout', () => {
+        this.updateDifficultyHighlight();
+      });
+
+      this.difficultyButtons.push(button);
+    });
+
+    this.updateDifficultyHighlight();
+  }
+
+  updateDifficultyHighlight() {
+    this.difficultyButtons.forEach(button => {
+      if (button.difficulty === this.selectedDifficulty) {
+        button.setStyle({ fill: '#FAFAD2' });
+      } else {
+        button.setStyle({ fill: '#888888' });
+      }
+    });
   }
 
   createSearchPopup() {
@@ -134,13 +192,11 @@ export default class StartScene extends Phaser.Scene {
 
   startGameOnePlayer() {
     if (this.client) this.client = null;
-
-    this.startGame();
-  }
-
-  startGame() {
-  
-    this.scene.start('Game', { client: this.client });
+    // Передаем выбранную сложность в GameScene
+    this.scene.start('Game', { 
+      client: null,
+      difficulty: this.selectedDifficulty,
+    });
   }
 
   requestGame() {
@@ -158,7 +214,8 @@ export default class StartScene extends Phaser.Scene {
     this.client.on('game', () => {
       this.isSearching = false;
       this.hideSearchPopup();
-      this.startGame();
+      // Для мультиплеера сложность не нужна
+      this.scene.start('Game', { client: this.client });
     });
   }
 }
