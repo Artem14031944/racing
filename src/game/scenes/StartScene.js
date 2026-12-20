@@ -1,19 +1,16 @@
 import Phaser from 'phaser';
 import Client from '../classes/Client';
-import { DIFFICULTY } from '../configs/bots';
 
 export default class StartScene extends Phaser.Scene {
   constructor() {
     super('Start');
     this.isSearching = false;
     this.client = null;
-    this.selectedDifficulty = DIFFICULTY.MEDIUM;
   }
 
   create() {
     this.createBack();
     this.createButtons();
-    this.createDifficultySelector();
     this.setEvents();
     this.createSearchPopup();
   }
@@ -31,71 +28,17 @@ export default class StartScene extends Phaser.Scene {
 
     this.button1 = this.add.text(
       this.cameras.main.centerX,
-      this.cameras.main.centerY - 100,
+      this.cameras.main.centerY - 50,
       'ONE PLAYER',
       buttonStyle
     ).setOrigin(0.5).setInteractive({ useHandCursor: true });
 
     this.button2 = this.add.text(
       this.cameras.main.centerX,
-      this.cameras.main.centerY + 100,
+      this.cameras.main.centerY + 50,
       'TWO PLAYER',
       buttonStyle
     ).setOrigin(0.5).setInteractive({ useHandCursor: true });
-  }
-
-  createDifficultySelector() {
-    const difficulties = [DIFFICULTY.EASY, DIFFICULTY.MEDIUM, DIFFICULTY.HARD];
-    const startX = this.cameras.main.centerX - 200;
-    const y = this.cameras.main.centerY;
-
-    this.difficultyButtons = [];
-
-    difficulties.forEach((diff, index) => {
-      const button = this.add.text(
-        startX + index * 200,
-        y,
-        diff.name,
-        {
-          font: 'bold 32px Arial',
-          fill: '#888888',
-          padding: { x: 20, y: 10 },
-        }
-      )
-      .setOrigin(0.5)
-      .setInteractive({ useHandCursor: true });
-
-      button.difficulty = diff;
-
-      button.on('pointerdown', () => {
-        this.selectedDifficulty = diff;
-        this.updateDifficultyHighlight();
-      });
-
-      button.on('pointerover', () => {
-        if (this.selectedDifficulty !== diff) {
-          button.setStyle({ fill: '#aaaaaa' });
-        }
-      });
-
-      button.on('pointerout', () => {
-        this.updateDifficultyHighlight();
-      });
-
-      this.difficultyButtons.push(button);
-    });
-
-    this.updateDifficultyHighlight();
-  }
-
-  updateDifficultyHighlight() {
-    this.difficultyButtons.forEach(button => {
-      if (button.difficulty === this.selectedDifficulty) {
-        button.setStyle({ fill: '#FAFAD2' });
-      } else {
-        button.setStyle({ fill: '#888888' });
-      }
-    });
   }
 
   createSearchPopup() {
@@ -185,17 +128,12 @@ export default class StartScene extends Phaser.Scene {
     this.button2.on('pointerover', () => this.button2.setStyle({ fill: '#FAFAD2' }));
     this.button2.on('pointerout', () => this.button2.setStyle({ fill: '#ffffff' }));
 
-    this.button1.on('pointerdown', this.startGameOnePlayer, this);
-    this.button2.on('pointerdown', this.requestGame, this);
-  }
-
-  startGameOnePlayer() {
-    if (this.client) this.client = null;
-
-    this.scene.start('Game', { 
-      client: null,
-      difficulty: this.selectedDifficulty,
+    // 🔥 ИЗМЕНЕНО: Теперь открываем сцену выбора сложности
+    this.button1.on('pointerdown', () => {
+      this.scene.start('SinglePlayer');
     });
+    
+    this.button2.on('pointerdown', this.requestGame, this);
   }
 
   requestGame() {

@@ -7,7 +7,7 @@ import StatsPanel from '../classes/StatsPanel';
 import StatsPopup from '../classes/StatsPopup';
 import { DIFFICULTY } from '../configs/bots';
 
-const LAPS = 5;
+const LAPS = 3;
 const CARS = {
   BLUE: { sprite: 'car_blue_1', position: 'player' },
   RED: { sprite: 'car_red_1', position: 'enemy' },
@@ -26,6 +26,7 @@ export default class GameScene extends Phaser.Scene {
   init(data) {
     this.client = data.client || null;
     this.difficulty = data.difficulty || DIFFICULTY.MEDIUM;
+    this.laps = data.laps || 3; 
     this.isSinglePlayer = !this.client;
   }
  
@@ -78,6 +79,7 @@ export default class GameScene extends Phaser.Scene {
 
   getCarsConfig() {
     let config = { player: CARS.BLUE, enemy: CARS.RED };
+
     if (this.client && !this.client.master) {
       config = { player: CARS.RED, enemy: CARS.BLUE };
     }
@@ -103,7 +105,7 @@ export default class GameScene extends Phaser.Scene {
   }
 
   createStats() {
-    this.stats = new Stats(this, LAPS);
+    this.stats = new Stats(this, this.laps);
   }
 
   createStatsPanel() {

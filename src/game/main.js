@@ -1,6 +1,7 @@
 import BootScene from './scenes/BootScene';
 import PreloaderScene from './scenes/PreloaderScene';
 import StartScene from './scenes/StartScene';
+import SinglePlayerScene from './scenes/SinglePlayerScene';
 import GameScene from './scenes/GameScene';
 import GameOverScene from './scenes/GameOverScene';
 import { AUTO, Game } from 'phaser';
@@ -19,6 +20,7 @@ const config = {
     BootScene,
     PreloaderScene,
     StartScene,
+    SinglePlayerScene,
     GameScene,
     GameOverScene
   ],
