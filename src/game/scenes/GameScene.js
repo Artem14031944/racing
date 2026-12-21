@@ -26,7 +26,7 @@ export default class GameScene extends Phaser.Scene {
   init(data) {
     this.client = data.client || null;
     this.difficulty = data.difficulty || DIFFICULTY.MEDIUM;
-    this.laps = data.laps || 3; 
+    this.laps = data.laps || LAPS; 
     this.isSinglePlayer = !this.client;
   }
  
@@ -137,7 +137,7 @@ export default class GameScene extends Phaser.Scene {
     if (this.stats.complete) {
       this.statsPanel.hidden();
       this.createStatsPopup();
-    }
+    } 
   }
 
   createCountdown() {
