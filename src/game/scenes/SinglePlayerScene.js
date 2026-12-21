@@ -197,7 +197,7 @@ export default class SinglePlayerScene extends Phaser.Scene {
     this.backButton = this.add.text(
       40,
       40,
-      '← BACK TO MAIN MENU',
+      'BACK',
       {
         font: 'bold 28px Arial',
         fill: '#ffffff',
