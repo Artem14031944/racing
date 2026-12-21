@@ -1,13 +1,10 @@
 import Phaser from 'phaser';
-
-const LAYER_LIST = ['grass', 'road', 'sand', 'ground'];
-
-const GRASS_FRICTION = 0.3;
-const ROAD_FRICTION = {
-  road: 1,
-  sand: 0.5,
-  ground: 0.4,
-};
+import { 
+  GRASS_FRICTION, 
+  LAYER_LIST, 
+  MOVE_COLLISIONS_CONFIG, 
+  ROAD_FRICTION 
+} from '../configs/map';
 
 export default class Map {
   constructor(scene) {
@@ -43,16 +40,32 @@ export default class Map {
     objectLayer.objects.forEach(collision => {
       const { x, y, width, height, name } = collision;
       const sprite = this.scene.matter.add.sprite(x + width / 2, y - height / 2, 'objects', name);
-      sprite.setStatic(true);
+
+      if (MOVE_COLLISIONS_CONFIG[name]) {
+        const config = MOVE_COLLISIONS_CONFIG[name];
+        
+        sprite.setStatic(false);
+        sprite.setMass(config.mass);
+        sprite.setFriction(config.friction);
+        sprite.setFrictionStatic(config.frictionStatic);
+        sprite.setFrictionAir(config.frictionAir);
+        sprite.setFixedRotation(true);
+        sprite.setBounce(config.bounce);
+      } else {
+        sprite.setStatic(true);
+      }
     });
   }
 
   getPlayerPosition() {
     const objectLayer = this.tilemap.getObjectLayer('player');
+    
     if (!objectLayer || objectLayer.objects.length === 0) {
       return { x: 100, y: 100 };
     }
+
     const position = objectLayer.objects.find(obj => obj.name === 'player');
+
     return position ? { x: position.x, y: position.y } : { x: 100, y: 100 };
   }
 
