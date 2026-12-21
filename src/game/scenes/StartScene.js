@@ -36,7 +36,7 @@ export default class StartScene extends Phaser.Scene {
     this.button2 = this.add.text(
       this.cameras.main.centerX,
       this.cameras.main.centerY + 50,
-      'TWO PLAYER',
+      'TWO PLAYERS',
       buttonStyle
     ).setOrigin(0.5).setInteractive({ useHandCursor: true });
   }
