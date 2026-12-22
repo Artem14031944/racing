@@ -3,7 +3,6 @@ import PreloaderScene from './scenes/PreloaderScene';
 import StartScene from './scenes/StartScene';
 import SinglePlayerScene from './scenes/SinglePlayerScene';
 import GameScene from './scenes/GameScene';
-import GameOverScene from './scenes/GameOverScene';
 import { AUTO, Game } from 'phaser';
 import Phaser from 'phaser';
 
@@ -22,7 +21,6 @@ const config = {
     StartScene,
     SinglePlayerScene,
     GameScene,
-    GameOverScene
   ],
   physics: {
     default: 'matter',
