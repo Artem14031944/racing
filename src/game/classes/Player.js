@@ -1,5 +1,20 @@
 import Phaser from 'phaser';
-import { ACCELERATION, DIRECTIONS, SLIDE_ANGLE, SPEED, TURNS } from '../configs/player';
+
+const DIRECTIONS = Object.freeze({
+  BACKWARD: -1,
+  NONE: 0,
+  FORWARD: 1,
+});
+
+const TURNS = Object.freeze({
+  LEFT: -1,
+  NONE: 0,
+  RIGHT: 1,
+});
+
+const SPEED = 10;
+const ACCELERATION = 0.5;
+const SLIDE_ANGLE = 5;
 
 export default class Player {
   constructor(scene, map, config) {
