@@ -1,21 +1,5 @@
 import Phaser from 'phaser';
-
-const DIRECTIONS = Object.freeze({
-  BACKWARD: -1,
-  NONE: 0,
-  FORWARD: 1,
-});
-
-const TURNS = Object.freeze({
-  LEFT: -1,
-  NONE: 0,
-  RIGHT: 1,
-});
-
-const SPEED = 10;
-const ACCELERATION = 0.5;
-const SLIDE_ANGLE = 5;
-
+import { CAR_PHYSICS, DIRECTIONS, TURNS } from '../configs/player';
 export default class Player {
   constructor(scene, map, config) {
     this.scene = scene;
@@ -38,79 +22,86 @@ export default class Player {
   }
 
   createCar(config) {
-    const { x, y } = this.map.getPlayerPosition(config.position);
+    const { x, y } = this.map.getPlayerPosition();
 
     this.car = this.scene.matter.add.sprite(x, y, 'objects', config.sprite);
     this.car.setFixedRotation(true);
+    this.car.setFrictionAir(0);
   }
 
   get direction() {
-    let direction = DIRECTIONS.NONE;
-
-    if (this.cursors.up.isDown) { 
-      direction = DIRECTIONS.FORWARD;
-    } else if (this.cursors.down.isDown) { 
-      direction = DIRECTIONS.BACKWARD;
-    } 
-
-    return direction;
+    if (this.cursors.up.isDown) return DIRECTIONS.FORWARD;
+    if (this.cursors.down.isDown) return DIRECTIONS.BACKWARD;
+    return DIRECTIONS.NONE;
   }
 
   get velocity() {
     const speed = Math.abs(this._velocity);
     const max = this.getMaxSpeed();
 
-    if (this.direction && speed < max) {
-      this._velocity += ACCELERATION * Math.sign(this.direction); 
-    } else if((this.direction && speed > max) || 
-      (!this.direction && speed > 0)) {
-      this._velocity -= ACCELERATION * Math.sign(this._velocity);
+    if (this.direction !== DIRECTIONS.NONE) {
+      if (speed < max) {
+        this._velocity += CAR_PHYSICS.ACCELERATION * Math.sign(this.direction);
+      } else {
+        this._velocity = max * Math.sign(this.direction);
+      }
+    } else {
+      if (speed > 0) {
+        this._velocity -= CAR_PHYSICS.DECELERATION * Math.sign(this._velocity);
+        if (Math.abs(this._velocity) < 0.1) this._velocity = 0;
+      }
     }
 
     return this._velocity;
   }
 
   get turn() {
-    let turn = TURNS.NONE;
-
-    if (this.cursors.left.isDown) { 
-      turn = TURNS.LEFT;
-    } else if (this.cursors.right.isDown) { 
-      turn = TURNS.RIGHT;
-    } 
-
-    return turn;
+    if (this.cursors.left.isDown) return TURNS.LEFT;
+    if (this.cursors.right.isDown) return TURNS.RIGHT;
+    return TURNS.NONE;
   }
 
-  get angle() {
-    return this.car.angle + this.turn * SPEED / 2;
+  get rotation() {
+    if (Math.abs(this._velocity) > 0.5) {
+      const turnDirection = this._velocity < 0 ? -1 : 1;
+      return this.car.rotation + (this.turn * CAR_PHYSICS.TURN_SPEED * turnDirection);
+    }
+    return this.car.rotation;
   }
 
   getVelocityFromAngle() {
     const vec2 = new Phaser.Math.Vector2();
-    
-    return vec2.setToPolar(this.car.rotation - Math.PI/2, this.velocity);
+
+    return vec2.setToPolar(this.car.rotation - Math.PI / 2, this.velocity);
   }
 
   getMaxSpeed() {
-    return SPEED * this.map.getTileFriction(this.car);
-  }
-
-  slide() {
-    this.car.angle += SLIDE_ANGLE;
+    return CAR_PHYSICS.MAX_SPEED * this.map.getTileFriction(this.car);
   }
 
   move() {
-    this.car.setAngle(this.angle);
-    const { x, y } = this.getVelocityFromAngle();
+    this.car.setRotation(this.rotation);
 
-    this.car.setVelocity(x, y);
+    const currentVelX = this.car.body.velocity.x;
+    const currentVelY = this.car.body.velocity.y;
+
+    const { x: desiredX, y: desiredY } = this.getVelocityFromAngle();
+
+    const tileFriction = this.map.getTileFriction(this.car);
+    const currentGrip = tileFriction >= 0.9 ? CAR_PHYSICS.GRIP_ASPHALT : CAR_PHYSICS.GRIP_OFFROAD;
+
+    const newX = Phaser.Math.Linear(currentVelX, desiredX, currentGrip);
+    const newY = Phaser.Math.Linear(currentVelY, desiredY, currentGrip);
+
+    this.car.setVelocity(newX, newY);
+
     this.checkPositions();
   }
 
+  slide() {}
+
   checkPositions() {
     const checkpoint = this.map.getCheckpoint(this.car);
-
     if (checkpoint) {
       this.onCheckpoint(checkpoint);
     } 
