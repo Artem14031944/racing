@@ -1,8 +1,8 @@
 export const DIFFICULTY = {
   EASY: {
     name: 'Easy',
-    maxSpeed: 5.5,
-    acceleration: 0.15,
+    maxSpeed: 5,
+    acceleration: 0.12,
     turnSpeed: 3,
     replayDelay: 120,
     errorChance: 0.02,
@@ -11,7 +11,7 @@ export const DIFFICULTY = {
   MEDIUM: {
     name: 'Medium',
     maxSpeed: 7,
-    acceleration: 0.25,
+    acceleration: 0.15,
     turnSpeed: 4,
     replayDelay: 60,
     errorChance: 0.01,
@@ -19,8 +19,8 @@ export const DIFFICULTY = {
   },
   HARD: {
     name: 'Hard',
-    maxSpeed: 9,
-    acceleration: 0.35,
+    maxSpeed: 8.5,
+    acceleration: 0.25,
     turnSpeed: 5,
     replayDelay: 20,
     errorChance: 0.005,

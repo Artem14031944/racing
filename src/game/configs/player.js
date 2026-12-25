@@ -11,10 +11,10 @@ export const TURNS = Object.freeze({
 });
 
 export const CAR_PHYSICS = Object.freeze({
-  MAX_SPEED: 14,    
-  ACCELERATION: 0.15,
-  DECELERATION: 0.1,
+  MAX_SPEED: 12,    
+  ACCELERATION: 0.08,
+  DECELERATION: 0.05,
   TURN_SPEED: 0.05,
-  GRIP_ASPHALT: 0.20,
-  GRIP_OFFROAD: 0.05,
+  GRIP_ASPHALT: 0.3,
+  GRIP_OFFROAD: 0.2,
 });
